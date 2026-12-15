@@ -1,7 +1,9 @@
 resource "libvirt_cloudinit_disk" "seed" {
-  name           = "dsl-node-01-seed.iso"
+  for_each = local.nodes
+
+  name           = "${each.key}-seed.iso"
   pool           = libvirt_pool.lab.name
-  user_data      = file("${path.module}/../cloud-init/user-data.yaml")
+  user_data      = templatefile("${path.module}/../cloud-init/user-data.yaml", { node_name = each.key })
   network_config = file("${path.module}/../cloud-init/network-config.yaml")
-  meta_data      = file("${path.module}/../cloud-init/meta-data.yaml")
+  meta_data      = templatefile("${path.module}/../cloud-init/meta-data.yaml", { node_name = each.key })
 }

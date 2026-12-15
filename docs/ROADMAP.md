@@ -26,7 +26,13 @@ This is a single application that evolves through **architecture stages**. An ex
 - Review a proposed architecture before Codex implements it. Only proceed one experiment at a time.
 - Existing media-stack services and host networking are outside the project: request explicit approval for any operation that could affect them.
 
-## Current learning objective
+## Current learning checkpoint
+
+Review the [cheat sheet](learning/README.md) and [Stage 02 chapter](learning/02-horizontal-scaling.md). Experiments through 02G are recorded. Stage 03 is deferred. Keep the chapter and glossary current as each new checkpoint is completed.
+
+## Historical Stage 01 handoff
+
+The following records the earlier transition to Stage 02. The current checkpoint above supersedes its next steps.
 
 **Latest access checkpoint:** the learner approved a LAN attachment for the existing single API VM after [host-local k6](experiments/01g-host-local-k6.md) showed shared-host CPU contention. [Experiment 01h](experiments/01h-lan-access.md) records the completed move to existing bridge `br0`, current DHCP address `192.168.2.44`, passing host HTTP/Ansible checks and a clean Terraform plan. Learner confirmed direct Windows health access. The [direct-LAN observations](experiments/01i-direct-lan-baseline.md) reached 17,170.11 req/s at eight VUs, 22,746.77 at 128, 22,889.96 at 256, 23,131.68 at 512, and 21,279.19 at 1024; all checks passed with no reported HTTP failures. Throughput plateaued at 128-512 and degraded at higher concurrency. Subsequent 3000/5000-VU samples reached 21,835.06/20,064.11 req/s with p95 158.02/286.49 ms, no failures. The learner's criteria are p95 <=500 ms, p99 <=1 s (bounded by maxima, not printed), and HTTP errors <=1%. Later tests found two passes at 7500 VUs (p95 420.60/430.63 ms) and failures at 7750/8000 (p95 549.62/550.04 ms), with zero HTTP/check failures. This is an observed concurrency range, not a stable maximum; highest observed passing throughput remains about 23.1k req/s at 512 VUs. Limiting component and API capacity remain unknown. Stop increasing load; keep k6 on Windows and agree the next focused experiment before proceeding. This later approved topology supersedes the earlier preference to retain the private guest attachment. Stage 02 remains unstarted. Learner has now explicitly closed Stage 01 including these follow-ups and requested a separate Stage 02 agent. Use the [handoff](STAGE_02_HANDOFF.md); do not automatically repeat or increase Stage 01 load. Start with topology review and task correctness across independent stores, then plan performance comparisons. Matched resource observations and repeatability remain requirements for later capacity claims.
 

@@ -1,5 +1,5 @@
 - name: Desired directory state
-  hosts: lab
+  hosts: api
   become: true
 
   tasks:
@@ -26,8 +26,8 @@
       notify: Restart API
 
     - name: Deploy the service definition
-      ansible.builtin.copy:
-        src: "{{ playbook_dir }}/../systemd/dsl-api.service"
+      ansible.builtin.template:
+        src: "{{ playbook_dir }}/../systemd/dsl-api.service.j2"
         dest: /etc/systemd/system/dsl-api.service
         owner: root
         group: root
@@ -50,7 +50,10 @@
         status_code: [200]
         timeout: 2
       register: api_health
-      until: api_health is succeeded
+      until:
+        - api_health is succeeded
+        - (api_health.json.instance | default('')) == inventory_hostname
+        - (api_health.x_instance_id | default('')) == inventory_hostname
       retries: 5
       delay: 1
 

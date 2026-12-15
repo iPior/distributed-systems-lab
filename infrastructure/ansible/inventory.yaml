@@ -1,7 +1,18 @@
 lab:
-  hosts:
-    dsl-node-01:
-      ansible_host: 192.168.2.44
-      ansible_user: lab
-      ansible_ssh_private_key_file: /opt/distributed-systems-lab/.local/lesson03_ed25519
-      ansible_ssh_common_args: "-o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/opt/distributed-systems-lab/.local/lesson05_known_hosts"
+  children:
+    api:
+      hosts:
+        dsl-node-01:
+          ansible_host: 192.168.2.44
+        dsl-node-02:
+          ansible_host: 192.168.2.57
+        dsl-node-03:
+          ansible_host: 192.168.2.58
+    haproxy:
+      hosts:
+        dsl-haproxy-01:
+          ansible_host: 192.168.2.56
+  vars:
+    ansible_user: lab
+    ansible_ssh_private_key_file: /opt/distributed-systems-lab/.local/lesson03_ed25519
+    ansible_ssh_common_args: "-o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/opt/distributed-systems-lab/.local/lesson05_known_hosts"

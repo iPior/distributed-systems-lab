@@ -1,6 +1,10 @@
 # AGENTS.md — Distributed Systems Lab
 
-## Stage 01 closed; Stage 02 handoff (2026-11-17)
+## Current checkpoint (2026-12-15)
+
+Stage 02 experiments through 02G are recorded. Stage 03 is deferred until requested. Read the [learning guide](docs/learning/README.md) and relevant experiment notes before resuming. The last observed setup had three API VMs behind HAProxy using leastconn. Check Git status and rediscover live identities and addresses before operations. Previous approvals were scoped to their experiments. The historical instructions below about starting Stage 02 and its unprovisioned status are superseded.
+
+## Historical Stage 01 closure and Stage 02 handoff (2026-11-17)
 
 After Stage 01 closure, learner compared host-local k6 with Windows generation. Eight host-local VUs reached 14996.22 req/s; 128 reached 16456.32 req/s with CPU contention, and a later 256-VU attempt was interrupted after about four seconds when host idle stayed below 5%. See `docs/experiments/01g-host-local-k6.md`; do not treat that aborted sample as a completed benchmark. Keep k6 on Windows.
 
@@ -20,6 +24,10 @@ Teach and build a small distributed application through **one concept-driven exp
 - `curriculum/00-infrastructure/README.md` for the current module
 - **Only the current lesson** in `curriculum/00-infrastructure/`
 - `docs/EXPERIMENT_TEMPLATE.md` when documenting results
+
+## Maintain the learning cheat sheet
+
+At every completed lesson or experiment checkpoint, update the relevant chapter in `docs/learning/` alongside the experiment evidence. For a new stage, create and link its chapter from `docs/learning/README.md`. Add new concepts to `glossary.md` and keep the quick reference concise. Include plain-language explanations, a concrete example or diagram where useful, the learner’s recorded prediction and any correction, measured outcomes with limitations, and short self-test questions with answers. Link the supporting experiment. Distinguish observations from examples and avoid inventing predictions. Check links and keep the README and roadmap checkpoint current. This documentation step does not authorize advancing lessons, provisioning, committing or pushing.
 
 ## Working method
 1. Explain one concept, ask the learner to predict behavior, then propose a small practical task.

@@ -13,7 +13,9 @@ export default function () {
 
   check(response, {
     'status is 200': (r) => r.status === 200,
-    'instance is correct': (r) => r.json('instance') === 'dsl-node-01',
+    'instance is correct': (r) =>
+      ['dsl-node-01', 'dsl-node-02', 'dsl-node-03']
+        .includes(r.json('instance')),
     'status is ok': (r) => r.json('status') === 'ok',
   });
 }

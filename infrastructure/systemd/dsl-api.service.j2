@@ -3,4 +3,5 @@ Description=Distributed Systems Lab HTTP API
 
 [Service]
 User=lab
+Environment="INSTANCE_ID={{ inventory_hostname }}"
 ExecStart=/opt/dsl-api/health-api

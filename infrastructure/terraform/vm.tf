@@ -1,18 +1,20 @@
 resource "libvirt_domain" "node" {
-  name      = "dsl-node-01"
-  vcpu      = 1
-  memory    = 2048
+  for_each = local.nodes
+
+  name      = each.key
+  vcpu      = each.value.vcpu
+  memory    = each.value.memory
   running   = true
   autostart = false
-  cloudinit = libvirt_cloudinit_disk.seed.id
+  cloudinit = libvirt_cloudinit_disk.seed[each.key].id
 
   disk {
-    volume_id = libvirt_volume.guest.id
+    volume_id = libvirt_volume.guest[each.key].id
   }
 
   network_interface {
     bridge = "br0"
-    mac    = "52:54:00:56:8a:8a"
+    mac    = each.value.mac
   }
 
   console {
@@ -34,8 +36,8 @@ resource "libvirt_domain" "node" {
 
   xml {
     xslt = templatefile("${path.module}/disk-chain.xsl.tftpl", {
-      guest_disk_path = libvirt_volume.guest.id
-      guest_disk_name = libvirt_volume.guest.name
+      guest_disk_path = libvirt_volume.guest[each.key].id
+      guest_disk_name = libvirt_volume.guest[each.key].name
       pool_name       = libvirt_pool.lab.name
       base_disk_path  = libvirt_volume.debian_base.id
     })

@@ -1,6 +1,6 @@
 #cloud-config
 
-hostname: dsl-node-01
+hostname: ${node_name}
 
 users: 
   - name: lab

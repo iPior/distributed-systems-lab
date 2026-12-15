@@ -1,0 +1,57 @@
+- name: Deploy the lab HTTP load balancer
+  hosts: haproxy
+  become: true
+
+  tasks:
+    - name: Verify the proxy target and backend inventory
+      ansible.builtin.assert:
+        that:
+          - ansible_facts['hostname'] == inventory_hostname
+          - inventory_hostname not in groups['api']
+          - groups['api'] | length > 0
+
+    - name: Install HAProxy without starting the packaged configuration
+      ansible.builtin.apt:
+        name: haproxy
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+        policy_rc_d: 101
+
+    - name: Validate and install the generated configuration
+      ansible.builtin.template:
+        src: haproxy.cfg.j2
+        dest: /etc/haproxy/haproxy.cfg
+        owner: root
+        group: root
+        mode: "0644"
+        validate: /usr/sbin/haproxy -c -f %s
+      notify: Reload HAProxy
+
+    - name: Apply pending configuration
+      ansible.builtin.meta: flush_handlers
+
+    - name: Ensure HAProxy is running
+      ansible.builtin.systemd_service:
+        name: haproxy
+        state: started
+
+    - name: Check the frontend and responding API identity
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8080/healthz
+        use_proxy: false
+        timeout: 3
+      register: health
+      until:
+        - health is succeeded
+        - (health.json.status | default('')) == 'ok'
+        - (health.json.instance | default('')) in groups['api']
+        - (health.x_instance_id | default('')) == health.json.instance
+      retries: 5
+      delay: 2
+
+  handlers:
+    - name: Reload HAProxy
+      ansible.builtin.systemd_service:
+        name: haproxy
+        state: reloaded

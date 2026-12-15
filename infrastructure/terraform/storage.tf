@@ -14,7 +14,9 @@ resource "libvirt_volume" "debian_base" {
 }
 
 resource "libvirt_volume" "guest" {
-  name           = "dsl-node-01.qcow2"
+  for_each = local.nodes
+
+  name           = "${each.key}.qcow2"
   pool           = libvirt_pool.lab.name
   format         = "qcow2"
   base_volume_id = libvirt_volume.debian_base.id
